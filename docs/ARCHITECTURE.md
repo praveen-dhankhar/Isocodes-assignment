@@ -68,7 +68,7 @@ Exact versions are pinned (no `^`) in `package.json` at scaffold time.
 ├── drizzle/                      # generated SQL migrations (committed)
 ├── drizzle.config.ts
 ├── next.config.ts                # security headers, serverExternalPackages
-├── vercel.json                   # { "regions": ["bom1"] }
+├── vercel.json                   # regions ["bom1"]; daily cron GET /api/health keeps the free Supabase project awake
 ├── vitest.config.ts              # projects: unit (src/**/*.test.ts), integration (*.int.test.ts)
 ├── vitest.integration-setup.ts   # migrates DATABASE_URL_TEST before integration tests
 ├── playwright.config.ts
@@ -110,7 +110,7 @@ Exact versions are pinned (no `^`) in `package.json` at scaffold time.
     │       ├── shipments/[id]/export/route.ts                    # POST export (gate)
     │       ├── shipments/[id]/exports/[exportId]/route.ts        # GET re-download
     │       ├── documents/[docId]/original/route.ts               # GET original file
-    │       ├── health/route.ts                                   # GET deploy smoke check (no auth, no data)
+    │       ├── health/route.ts                                   # GET smoke check + DB ping; daily cron (no auth, no data)
     │       └── documents/[docId]/pages/[page]/route.ts           # GET page image
     ├── components/
     │   ├── ui/                   # shadcn primitives + num.tsx, mono.tsx, state-badge.tsx
@@ -146,7 +146,7 @@ Exact versions are pinned (no `^`) in `package.json` at scaffold time.
     │   ├── ai/ provider.ts schemas.ts prompts.ts images.ts nvidia.ts sample.ts
     │   ├── services/ snapshot.ts recompute.ts shipments.ts documents.ts extraction.ts manual-entry.ts
     │   │             review.ts resolutions.ts approval.ts export.ts audit.ts
-    │   ├── queries/ shipments.ts review-model.ts approval.ts accuracy.ts history.ts
+    │   ├── queries/ shipments.ts review-model.ts approval.ts accuracy.ts history.ts health.ts
     │   └── actions/ shipments.ts review.ts approval.ts importers.ts
     └── lib/ env.ts errors.ts result.ts format.ts pii.ts cn.ts
 ```

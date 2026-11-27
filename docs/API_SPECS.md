@@ -316,7 +316,7 @@ export interface ReviewModel {                                  // built server-
 | `GET /api/documents/:docId/original` | user | original file download |
 | `POST /api/shipments/:id/export` | user | gate + generate CSV |
 | `GET /api/shipments/:id/exports/:exportId` | user | re-download an earlier export |
-| `GET /api/health` | public | deploy smoke check: renders a blank in-memory PDF page (PDF.js, @napi-rs/canvas, sharp); no data |
+| `GET /api/health` | public | deploy smoke check and daily keep-alive (`vercel.json` cron, 03:00 UTC): renders a blank in-memory PDF page (PDF.js, @napi-rs/canvas, sharp) and runs `select 1`; `503` with an error code if either fails; no data |
 
 ### 4.1 `POST /api/shipments/:id/documents` — `runtime = 'nodejs'`, `maxDuration = 60`
 Request: `multipart/form-data` with `docType` ∈ `INVOICE | PACKING_LIST | BILL_OF_LADING` and `file`.

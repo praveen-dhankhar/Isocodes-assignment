@@ -67,7 +67,8 @@ Values live only in Vercel and Supabase settings and in your own `.env.local`; `
 2. **Vercel**
    1. Import the GitHub repository; `vercel.json` pins functions to `bom1`.
    2. Add the variables above for Production.
-   3. Every push to `main` deploys. `GET /api/health` confirms that PDF rendering works in the region.
+   3. Every push to `main` deploys. `GET /api/health` confirms that PDF rendering works in the region and the database answers.
+   4. A daily cron in `vercel.json` calls `GET /api/health` at 03:00 UTC. The `select 1` keeps a free-plan Supabase project from pausing after 7 idle days; when it is paused, sign-in returns `500`.
 3. **Seed production.** This uploads the bundled files to Storage and extracts them from the recorded samples, so the storage variables must be set too:
    ```bash
    DATABASE_URL='<session-pooler URI>' STORAGE_DRIVER=supabase SUPABASE_URL='<project URL>' \
